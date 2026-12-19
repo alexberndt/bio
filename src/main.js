@@ -9,10 +9,10 @@ import 'bootstrap/dist/js/bootstrap.min.js'
 
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { library } from '@fortawesome/fontawesome-svg-core'
-import { fas } from '@fortawesome/free-solid-svg-icons'
-import { fab } from '@fortawesome/free-brands-svg-icons'
+import { faGithub, faInstagram, faLinkedin } from '@fortawesome/free-brands-svg-icons'
 
-library.add(fas, fab)
+// Register only the icons actually used; the full sets add ~1 MB to the bundle.
+library.add(faGithub, faInstagram, faLinkedin)
 
 const app = createApp(App)
 

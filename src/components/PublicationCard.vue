@@ -10,7 +10,7 @@
                     <div class="card-body">
                             <h5 class="card-title mb-2">{{ name }}</h5>
                         <div class="card-subtitle mb-2 text-muted">
-                            <span>{{ nonhighlight_first_author }} </span><b>{{ highlight_author }} </b><span>, {{ other_authors }}</span>
+                            <span v-if="nonhighlight_first_author">{{ nonhighlight_first_author }}</span><b>{{ highlight_author }}</b><span v-if="other_authors">, {{ other_authors }}</span>
                         </div>
                         <p class="card-text">{{ abstract }}</p>
                         <p>

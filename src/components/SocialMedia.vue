@@ -1,12 +1,12 @@
 <template>
   <div class="social-media">
-    <a class="social-media" href="https://www.linkedin.com/in/alexander-berndt/">
+    <a class="social-media" href="https://www.linkedin.com/in/alexander-berndt/" aria-label="LinkedIn">
       <fa :icon="['fab', 'linkedin']" class="fa-lg"/>
     </a>
-    <a class="social-media" href="https://github.com/alexberndt">
+    <a class="social-media" href="https://github.com/alexberndt" aria-label="GitHub">
       <fa :icon="['fab', 'github']" class="fa-lg"/>
     </a>
-    <a class="social-media" href="https://www.instagram.com/berndtalexander/">
+    <a class="social-media" href="https://www.instagram.com/berndtalexander/" aria-label="Instagram">
       <fa :icon="['fab', 'instagram']" class="fa-lg"/>
     </a>
   </div>

@@ -1,11 +1,9 @@
 <template>
-  <div class="hibby">
+  <div class="hobby">
     <h1>Photos</h1>
     <hobby-card 
       name="Cycling"
       content="Photos from some cycling trips."
-      srcimg1="IMG_3869.jpg"
-      srcimg2="IMG_3797.jpg"
     />
   </div>
 </template>

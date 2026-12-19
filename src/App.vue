@@ -4,7 +4,7 @@
   <SocialMedia class="container social-media" />
   <Router class="container router" />
   <router-view class="container content" />
-  <Footer msg="© 2025 by Alex Berndt" :appVersion="appVersion" />
+  <Footer :msg="`© ${year} by Alex Berndt`" :appVersion="appVersion" />
 </template>
 
 <script>
@@ -26,7 +26,8 @@ export default {
   },
   setup() {
     const appVersion = version;
-    return { appVersion };
+    const year = new Date().getFullYear();
+    return { appVersion, year };
   },
   head() {
     return {
