@@ -1,27 +1,30 @@
 # Personal Website
 
-[![Deploy to Docker Hub](https://github.com/alexberndt/cv/actions/workflows/docker-image.yml/badge.svg)](https://github.com/alexberndt/cv/actions/workflows/docker-image.yml)
+[![Build and Deploy](https://github.com/alexberndt/cv/actions/workflows/deploy.yml/badge.svg)](https://github.com/alexberndt/cv/actions/workflows/deploy.yml)
 
-A simple personal website built using [Vue.js](https://vuejs.org/) deployed to [alexberndt.com](https://alexberndt.com)
+A simple personal website built with [Vue 3](https://vuejs.org/) and [Vite](https://vite.dev/), deployed to [alexberndt.com](https://alexberndt.com)
 
 ![diagram](/.github/media/personal_website.gif)
 
 ---
 ## Run Locally
 
-The app can be run locally using Docker as follows
+Requires Node 20.19+ or 22.12+ (the Docker build uses Node 26).
 
 ```bash
-export TAG=dev
-docker build -t cv:$TAG .
-docker run -d -it -p 8080:80 cv:$TAG
+npm install
+npm run dev      # dev server with hot reload on http://localhost:8080
+npm run lint
+npm run build    # production build into dist/
 ```
 
-Or using `docker-compose.yml` as follows
+To run the production image (nginx, same as on the server):
 
 ```bash
-docker-compose up --build
+docker compose up --build   # serves on http://localhost:8080
 ```
+
+Pushing to `main` builds the image and deploys it to the server via `.github/workflows/deploy.yml`.
 
 ## Deploy to Docker Hub
 

@@ -4,10 +4,10 @@
         <div class="card mb-3">
             <div class="row g-0">
                 <div class="col-3 hidden-xs" v-if="source_image_1">
-                    <img :src="require(`@/assets/images/projects/${source_image_1}`)" class="img-fluid rounded p-1" :alt="name">
+                    <img :src="imageUrl(source_image_1)" class="img-fluid rounded p-1" :alt="name">
                 </div>
                 <div class="col-3 hidden-sm" v-if="source_image_2">
-                    <img :src="require(`@/assets/images/projects/${source_image_2}`)" class="img-fluid rounded p-1" :alt="name">
+                    <img :src="imageUrl(source_image_2)" class="img-fluid rounded p-1" :alt="name">
                 </div>
                 <div class="col">
                     <div class="card-body">
@@ -22,22 +22,23 @@
 </div>
 </template>
 
-<script>
+<script setup>
+// Resolved at build time; keys look like "/src/assets/images/projects/iss_space.jpg".
+const images = import.meta.glob('@/assets/images/projects/*', { eager: true, import: 'default' })
 
-export default {
-  name: 'ProjectCard',
-  props: {
-    name: String,
-    link: String,
-    content: String,
-    source_image_1: String,
-    source_image_2: String,
-  },
-}
+const imageUrl = (file) => images[`/src/assets/images/projects/${file}`]
+
+defineProps({
+  name: String,
+  link: String,
+  content: String,
+  source_image_1: String,
+  source_image_2: String,
+})
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped lang="scss">
+<style scoped>
 img {
   object-fit: cover;
   width: 100%;

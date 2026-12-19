@@ -12,14 +12,7 @@
   </div>
 </template>
 
-<script>
-
-export default {
-  name: 'SocialMedia'
-}
-</script>
-
-<style lang="scss">
+<style>
 .social-media {
   color: var(--social-regular);
   background-color: transparent;

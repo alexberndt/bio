@@ -84,20 +84,12 @@ velocity estimation, especially on rough terrains."
   </div>
 </template>
 
-<script>
+<script setup>
 import ProjectCard from '@/components/ProjectCard.vue'
 import PublicationCard from '@/components/PublicationCard.vue'
-
-export default {
-  name: 'Projects',
-  components: {
-    "project-card": ProjectCard,
-    "publication-card": PublicationCard
-  }
-}
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 h2 {
   text-align: center;
   padding: 20px;

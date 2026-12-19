@@ -1,11 +1,9 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
-import store from './store'
 
-import 'bootstrap'
+// Bootstrap is used for its CSS grid/cards only; no Bootstrap JS components.
 import 'bootstrap/dist/css/bootstrap.min.css'
-import 'bootstrap/dist/js/bootstrap.min.js'
 
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { library } from '@fortawesome/fontawesome-svg-core'
@@ -16,7 +14,6 @@ library.add(faGithub, faInstagram, faLinkedin)
 
 const app = createApp(App)
 
-app.use(store)
 app.use(router)
 
 app.component('fa', FontAwesomeIcon)

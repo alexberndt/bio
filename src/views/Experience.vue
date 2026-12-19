@@ -78,18 +78,11 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import ExperienceCard from '@/components/ExperienceCard.vue'
-
-export default {
-  name: 'Experience',
-  components: {
-    "experience-card": ExperienceCard
-  }
-}
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 h4 {
   text-align: center;
   padding: 20px;

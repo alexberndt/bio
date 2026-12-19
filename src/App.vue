@@ -4,42 +4,18 @@
   <SocialMedia class="container social-media" />
   <Router class="container router" />
   <router-view class="container content" />
-  <Footer :msg="`© ${year} by Alex Berndt`" :appVersion="appVersion" />
+  <AppFooter :msg="`© ${year} by Alex Berndt`" :appVersion="appVersion" />
 </template>
 
-<script>
+<script setup>
 import VideoHeader from "@/components/VideoHeader.vue";
 import ProfilePicture from "@/components/ProfilePicture.vue";
 import SocialMedia from "@/components/SocialMedia.vue";
 import Router from "@/components/Router.vue";
-import Footer from "@/components/Footer.vue";
-import { version } from "../package";
+import AppFooter from "@/components/AppFooter.vue";
+import { version as appVersion } from "../package.json";
 
-export default {
-  name: "App",
-  components: {
-    VideoHeader,
-    ProfilePicture,
-    SocialMedia,
-    Router,
-    Footer,
-  },
-  setup() {
-    const appVersion = version;
-    const year = new Date().getFullYear();
-    return { appVersion, year };
-  },
-  head() {
-    return {
-      meta: [
-        {
-          "og:title": "alexberndt.com",
-          "og:description": "Bio, experience, projects and other information.",
-        },
-      ],
-    };
-  },
-};
+const year = new Date().getFullYear();
 </script>
 
 <style lang="css">

@@ -10,7 +10,10 @@
 </div>
 </template>
 
-<script>
+<script setup>
+// Resolved at build time; keys look like "/src/assets/images/photos/IMG_3878.jpg".
+const images = import.meta.glob('@/assets/images/photos/*.jpg', { eager: true, import: 'default' })
+
 const PHOTOS = [
   'IMG_3878.jpg', 'IMG_3884.jpg', 'IMG_3888.jpg',
   'IMG_3917.jpg', 'IMG_3939.jpg', 'IMG_3966.jpg',
@@ -20,25 +23,13 @@ const PHOTOS = [
   'IMG_3501.jpg', 'IMG_3505.jpg', 'IMG_3549.jpg',
 ]
 
-export default {
-  name: 'HobbyCard',
-  props: {
-    name: String,
-    content: String,
-  },
-  setup() {
-    const photos = PHOTOS.map(file => ({
-      file,
-      src: require(`@/assets/images/photos/${file}`),
-    }))
-    return { photos }
-  },
-}
-</script>
+const photos = PHOTOS.map(file => ({
+  file,
+  src: images[`/src/assets/images/photos/${file}`],
+}))
 
-<!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped lang="scss">
-// .card {
-//     max-width: 800px;
-// }
-</style>
+defineProps({
+  name: String,
+  content: String,
+})
+</script>

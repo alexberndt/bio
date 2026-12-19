@@ -1,7 +1,7 @@
 <template>
     <video-background 
-        :src="require(`@/assets/beach_red.mp4`)"
-        :poster="require(`@/assets/static.jpg`)"
+        :src="videoSrc"
+        :poster="posterSrc"
         style="max-height: 300px; height: 100vh;"
         overlay="linear-gradient(90deg,#00000050,#00000050)"
         id="video" 
@@ -10,22 +10,18 @@
     </video-background>
 </template>
 
-<script>
+<script setup>
 import VideoBackground from 'vue-responsive-video-background-player'
+import videoSrc from '@/assets/beach_red.mp4'
+import posterSrc from '@/assets/static.jpg'
 
-export default {
-  name: 'VideoHeader',
-  props: {
-    msg: String
-  },
-  components: {
-    "video-background": VideoBackground
-  }
-}
+defineProps({
+  msg: String,
+})
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped lang="scss">
+<style scoped>
 .container {
     max-width: 100%;
     padding: 0px;

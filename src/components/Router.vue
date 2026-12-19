@@ -10,24 +10,19 @@
   </div>
 </template>
 
-<script>
-
-export default {
-  name: 'Router'
-}
-</script>
-
-<style scoped lang="scss">
+<style scoped>
 #nav {
   top: -105px;
   position: relative;
-  a {
-    font-weight: bold;
-    color: var(--text-navbar); 
-    &.router-link-exact-active {
-      color: var(--text-navbar-highlight); 
-    }
-    text-decoration: none;
-  }
+}
+
+#nav a {
+  font-weight: bold;
+  color: var(--text-navbar);
+  text-decoration: none;
+}
+
+#nav a.router-link-exact-active {
+  color: var(--text-navbar-highlight);
 }
 </style>

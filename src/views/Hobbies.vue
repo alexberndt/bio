@@ -8,18 +8,11 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import HobbyCard from '@/components/HobbyCard.vue'
-
-export default {
-  name: 'Hobbies',
-  components: {
-    "hobby-card": HobbyCard
-  }
-}
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 h1 {
   text-align: center;
   padding: 20px;

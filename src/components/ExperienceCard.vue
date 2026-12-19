@@ -29,23 +29,19 @@
 </div>
 </template>
 
-<script>
-
-export default {
-  name: 'ExperienceCard',
-  props: {
-    role: String,
-    company: String,
-    date: String,
-    location: String,
-    content: String,
-    id: String,
-  },
-}
+<script setup>
+defineProps({
+  role: String,
+  company: String,
+  date: String,
+  location: String,
+  content: String,
+  id: String,
+})
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped lang="scss">
+<style scoped>
 img {
   object-fit: cover;
   width: 100%;

@@ -52,14 +52,10 @@
   </div>
 </template>
 
-<script>
-
-export default {
-  name: 'Home'
-}
+<script setup>
 </script>
 
-<style scoped lang="scss">
+<style scoped>
 .home {
   text-align: left;
 }

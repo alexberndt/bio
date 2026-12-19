@@ -8,23 +8,17 @@
   </div>
 </template>
 
-<script>
+<script setup>
 import SocialMedia from '@/components/SocialMedia.vue'
 
-export default {
-  name: 'Footer',
-  props: {
-    msg: String,
-    appVersion: String,
-  },
-  components: {
-    "social-media": SocialMedia
-  }
-}
+defineProps({
+  msg: String,
+  appVersion: String,
+})
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped lang="scss">
+<style scoped>
 div {
   color: var(--footer-color-text);
   background-color: var(--footer-color-background);
@@ -40,7 +34,7 @@ p {
 }
 </style>
 
-<style lang="scss">
+<style>
 .social-media {
   color: var(--footer-regular);
   background-color: transparent;

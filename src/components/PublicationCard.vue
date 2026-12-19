@@ -3,10 +3,6 @@
     <a :href="link">
         <div class="card mb-3">
             <div class="row g-0">
-                <!-- <div class="col-md-4" v-if="source_image">
-                    <img :src="require(`@/assets/images/photos/${source_image}`)" class="img-fluid rounded p-1" :alt="name">
-                </div> -->
-                <!-- <div class="col-md-8"> -->
                     <div class="card-body">
                             <h5 class="card-title mb-2">{{ name }}</h5>
                         <div class="card-subtitle mb-2 text-muted">
@@ -16,33 +12,28 @@
                         <p>
                             <small v-if="conference" class="text-muted">{{ conference }}</small>
                         </p>
-                    </div>  
-                <!-- </div> -->
+                    </div>
             </div>
         </div> 
     </a>
 </div>
 </template>
 
-<script>
-
-export default {
-  name: 'PublicationCard',
-  props: {
-    name: String,
-    link: String,
-    nonhighlight_first_author: String,
-    highlight_author: String,
-    other_authors: String,
-    abstract: String,
-    conference: String,
-    source_image: String,
-  },
-}
+<script setup>
+defineProps({
+  name: String,
+  link: String,
+  nonhighlight_first_author: String,
+  highlight_author: String,
+  other_authors: String,
+  abstract: String,
+  conference: String,
+  source_image: String,
+})
 </script>
 
 <!-- Add "scoped" attribute to limit CSS to this component only -->
-<style scoped lang="scss">
+<style scoped>
 a {
     text-decoration: none;
     color: var(--text-regular);
