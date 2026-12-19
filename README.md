@@ -2,100 +2,71 @@
 
 [![Build and Deploy](https://github.com/alexberndt/cv/actions/workflows/deploy.yml/badge.svg)](https://github.com/alexberndt/cv/actions/workflows/deploy.yml)
 
-A simple personal website built with [Vue 3](https://vuejs.org/) and [Vite](https://vite.dev/), deployed to [alexberndt.com](https://alexberndt.com)
-
-![diagram](/.github/media/personal_website.gif)
+A simple personal website built with [Vue 3](https://vuejs.org/) and [Vite](https://vite.dev/), deployed to [alexberndt.com](https://alexberndt.com).
 
 ---
 ## Run Locally
 
-Requires Node 20.19+ or 22.12+ (the Docker build uses Node 26).
+Run the production image (built with Node, served by nginx, same as on the server):
 
 ```bash
-npm install
-npm run dev      # dev server with hot reload on http://localhost:8080
-npm run lint
-npm run build    # production build into dist/
+docker compose up --build
 ```
 
-To run the production image (nginx, same as on the server):
+The site is served on http://localhost:8080.
 
-```bash
-docker compose up --build   # serves on http://localhost:8080
-```
+## Deploy
 
-Pushing to `main` builds the image and deploys it to the server via `.github/workflows/deploy.yml`.
+Pushing to `main` deploys automatically via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): it builds the image, pushes it to [Docker Hub](https://hub.docker.com/r/lxberndt/cv) as `lxberndt/cv:latest` (plus a tag per commit SHA), then restarts the `cv` container on the server.
 
-## Deploy to Docker Hub
-
-Build and tag the docker image locally
-
-```bash
-export TAG=dev
-docker build -t cv:$TAG .
-docker tag cv:$TAG lxberndt/cv:$TAG
-```
-
-Login and push to [Docker Hub](https://hub.docker.com/repository/docker/lxberndt/personal-blog/general)
+To build and push by hand instead, target the server's architecture (`linux/amd64`, which differs from Apple Silicon):
 
 ```bash
 docker login
-docker push lxberndt/cv:$TAG
+docker buildx build --platform linux/amd64 -t lxberndt/cv:latest --push .
 ```
 
 ## On server
 
-```bash
-docker stop CONTAINER_ID
-export TAG=latest
-docker pull lxberndt/cv:$TAG
-docker run -d -it -p 8080:80 lxberndt/cv:$TAG
-```
-
-If bind errors (port used)
+The `cv` container listens on host port `8080`; the host's apache reverse proxy serves it on https://alexberndt.com. To redeploy by hand:
 
 ```bash
-docker container ls
-docker rm -f <container-name>
+docker pull lxberndt/cv:latest
+docker rm -f cv
+docker run -d --name cv --restart unless-stopped -p 8080:80 lxberndt/cv:latest
+docker image prune -f
 ```
 
 ---
 
 ## Development
 
-Clone and install dependencies
+Clone and install dependencies:
 
 ```bash
 git clone git@github.com:alexberndt/cv.git
 cd cv
-yarn install --ignore-engines
+npm install
 ```
 
-Run local development server
+Run the development server with hot reload on http://localhost:8080:
 
 ```bash
-yarn start
+npm run dev
 ```
 
-Build for production
+Lint, and build for production into `dist/`:
 
 ```bash
-yarn build
+npm run lint
+npm run build
+npm run preview   # serve the production build locally
 ```
 
 ## Mac Setup
 
-Install `node` v16 and the `yarn` package manager
-```bash
-brew install node@16 
-brew install yarn
-```
-
+Install Node (20.19+ or 22.12+; the Docker build uses Node 26, which includes `npm`):
 
 ```bash
-export NODE_OPTIONS=--openssl-legacy-provider
-```
-
-```bash
-yarn start
+brew install node
 ```
