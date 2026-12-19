@@ -5,6 +5,14 @@
     <h2>Personal</h2>
 
     <project-card
+      name="Notepad"
+      link="https://notes.alexberndt.com"
+      content="Thoughts on software engineering, machine-learning, system design and more"
+      source_image_1="blog3.jpg"
+      source_image_2="blog4.jpg"
+    />
+
+    <project-card
       name="ISS Tracker"
       link="https://iss-tracker.alexberndt.com"
       content="Webapp showing the current location of the ISS
@@ -13,14 +21,6 @@
       source_image_2="iss_world.jpg"
     />
 
-    <project-card
-      name="Notepad"
-      link="https://blog.alexberndt.com"
-      content="Thoughts on software engineering, machine-learning, system design and more"
-      source_image_1="blog3.jpg"
-      source_image_2="blog4.jpg"
-    />
-    
     
     <h2>Publications</h2>
   
