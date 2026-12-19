@@ -28,12 +28,12 @@ docker buildx build --platform linux/amd64 -t lxberndt/cv:latest --push .
 
 ## On server
 
-The `cv` container listens on host port `8080`; the host's apache reverse proxy serves it on https://alexberndt.com. To redeploy by hand:
+The `cv` container listens on `127.0.0.1:8080` only (never publish it on all interfaces, which would bypass TLS); the host's apache reverse proxy serves it on https://alexberndt.com. The image is public, so pulling needs no `docker login`. To redeploy by hand:
 
 ```bash
 docker pull lxberndt/cv:latest
 docker rm -f cv
-docker run -d --name cv --restart unless-stopped -p 8080:80 lxberndt/cv:latest
+docker run -d --name cv --restart unless-stopped -p 127.0.0.1:8080:80 lxberndt/cv:latest
 docker image prune -f
 ```
 

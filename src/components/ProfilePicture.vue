@@ -4,7 +4,6 @@
   </div>
 </template>
 
-<!-- "https://media.licdn.com/dms/image/D4E03AQGsf5YpTkFxwQ/profile-displayphoto-shrink_200_200/0/1698350010295?e=1704931200&v=beta&t=eb3whvtqVhTwM3iJDhMB5oat7BRd2sIwOrcLUjT5gP0" -->
 
 <script setup>
 const profile_picture_alt = "Alex"
