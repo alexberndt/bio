@@ -1,6 +1,6 @@
 # Personal Website
 
-[![Build and Deploy](https://github.com/alexberndt/cv/actions/workflows/deploy.yml/badge.svg)](https://github.com/alexberndt/cv/actions/workflows/deploy.yml)
+[![Build and Deploy](https://github.com/alexberndt/bio/actions/workflows/deploy.yml/badge.svg)](https://github.com/alexberndt/bio/actions/workflows/deploy.yml)
 
 A simple personal website built with [Vue 3](https://vuejs.org/) and [Vite](https://vite.dev/), deployed to [alexberndt.com](https://alexberndt.com).
 
@@ -17,7 +17,7 @@ The site is served on http://localhost:8080.
 
 ## Deploy
 
-Pushing to `main` deploys automatically via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): it builds the image, pushes it to [Docker Hub](https://hub.docker.com/r/lxberndt/cv) as `lxberndt/cv:latest` (plus a tag per commit SHA), then restarts the `cv` container on the server.
+Pushing to `main` deploys automatically via [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): it builds the image, pushes it to [Docker Hub](https://hub.docker.com/r/lxberndt/cv) as `lxberndt/cv:latest` (plus a tag per commit SHA), then restarts the `cv` container on the server. The image and container keep the name `cv` from before this repo was renamed to `bio`.
 
 To build and push by hand instead, target the server's architecture (`linux/amd64`, which differs from Apple Silicon):
 
@@ -44,8 +44,8 @@ docker image prune -f
 Clone and install dependencies:
 
 ```bash
-git clone git@github.com:alexberndt/cv.git
-cd cv
+git clone git@github.com:alexberndt/bio.git
+cd bio
 npm install
 ```
 
